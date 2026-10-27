@@ -1,0 +1,163 @@
+
+## Last commit: 2026-10-22 09:17:17 PDT by root
+version 21.4R3-S11.3;
+groups {
+    default {
+        system {
+            host-name jtac-EX4300-48P-r049;
+            root-authentication {
+                encrypted-password "$1$u0szc6EF$XbsAoAH1t7nU4crY44IE5/";
+            }
+            login {
+                user labroot {
+                    uid 2012;
+                    class super-user;
+                    authentication {
+                        encrypted-password "$1$UqJVsoLz$/OWul.ScGD975hOteWfsz0";
+                    }
+                }
+            }
+            services {
+                ftp;
+                ssh {
+                    root-login allow;
+                }
+                telnet;
+                netconf {
+                    ssh;
+                }
+            }
+            domain-name ultralab.juniper.net;
+            domain-search [ juniper.net ultralab.juniper.net ];
+            time-zone America/Los_Angeles;
+            debugger-on-break;
+            dump-on-panic;
+            name-server {
+                10.85.128.1;
+            }
+            syslog {
+                user * {
+                    any emergency;
+                }
+                file messages {
+                    any notice;
+                    authorization info;
+                }
+                file interactive-commands {
+                    interactive-commands any;
+                }
+            }
+            ntp {
+                server 10.85.130.130;
+                server 10.85.130.131;
+            }
+        }
+        interfaces {
+            me0 {
+                unit 0 {
+                    family inet {
+                        address 10.85.173.163/25;
+                    }
+                }
+            }
+        }
+        routing-options {
+            static {
+                route 0.0.0.0/0 next-hop 10.85.173.129;
+            }
+        }
+        protocols {
+            lldp {
+                interface all;
+            }
+        }
+    }
+}
+apply-groups default;
+system {
+    host-name simba;
+    login {
+        user python {
+            uid 2000;
+            class super-user;
+            authentication {
+                encrypted-password "$6$8LUtMobs$ZiUjOKjAEscD1izo9cBOAvA33qBxAE8Vm4isZbj1XrdNco08LS7jcnxzq23WJZMdCA0csmPBHPcZVi6ldLqhK0";
+            }
+        }
+    }
+    services {
+        netconf {
+            ssh;
+        }
+    }
+}
+chassis {
+    aggregated-devices {
+        ethernet {
+            device-count 63;
+        }
+    }
+}
+interfaces {
+    ge-0/0/26 {
+        unit 0 {
+            family inet {
+                address 10.1.100.2/24;
+            }
+        }
+    }
+    xe-0/2/2 {
+        ether-options {
+            802.3ad ae3;
+        }
+    }
+    ae3 {
+        aggregated-ether-options {
+            lacp {
+                active;
+            }
+        }
+        unit 0 {
+            family ethernet-switching {
+                interface-mode trunk;
+                vlan {
+                    members [ 654 1364 ];
+                }
+            }
+        }
+    }
+    irb {
+        unit 654 {
+            family inet {
+                address 10.64.101.33/24;
+            }
+        }
+        unit 1364 {
+            family inet {
+                address 10.8.221.5/24;
+            }
+        }
+    }
+}
+protocols {
+    bgp {
+        group INTERNAL-PEERS {
+            type internal;
+            local-as 22;
+            neighbor 10.1.100.1;
+        }
+    }
+    lldp {
+        interface all;
+    }
+}
+vlans {
+    v1364 {
+        vlan-id 1364;
+        l3-interface irb.654;
+    }
+    v654 {
+        description ESX_Management_10.64.101.0/24;
+        vlan-id 654;
+    }
+}
