@@ -1,0 +1,40 @@
+root@ubuntu:~/netbox-docker# curl -L -s -H "Authorization: Bearer nbt_mkg7cc57QZC6.FtmtTLTAL62lxznZiVinPkTN8GQCVL5UAjNJ8K2t" http://127.0.0.1:8000/api/ --insecure | jq
+{
+  "circuits": "http://127.0.0.1:8000/api/circuits/",
+  "core": "http://127.0.0.1:8000/api/core/",
+  "dcim": "http://127.0.0.1:8000/api/dcim/",
+  "extras": "http://127.0.0.1:8000/api/extras/",
+  "ipam": "http://127.0.0.1:8000/api/ipam/",
+  "plugins": "http://127.0.0.1:8000/api/plugins/",
+  "status": "http://127.0.0.1:8000/api/status/",
+  "tenancy": "http://127.0.0.1:8000/api/tenancy/",
+  "users": "http://127.0.0.1:8000/api/users/",
+  "virtualization": "http://127.0.0.1:8000/api/virtualization/",
+  "vpn": "http://127.0.0.1:8000/api/vpn/",
+  "wireless": "http://127.0.0.1:8000/api/wireless/"
+}
+root@ubuntu:~/netbox-docker# ^C
+root@ubuntu:~/netbox-docker# .^C
+root@ubuntu:~/netbox-docker# 
+
+
+----------------------------------------------------
+each of those URLs is a top-level REST API endpoint (namespace) inside NetBox. Think of /api/ as the table of contents for NetBox's REST API, and each entry points to a sub-directory of API endpoints for a specific domain of your infrastructure.
+
+When you GET one of those URLs (for example, [http://127.0.0.1:8000/api/dcim/](http://127.0.0.1:8000/api/dcim/)), NetBox returns another JSON index listing all the specific resource endpoints inside that category (such as /api/dcim/devices/, /api/dcim/interfaces/, /api/dcim/sites/).
+
+-
+API Endpoint,What It Manages,Example Resources Inside It
+circuits,External/long-haul circuits and providers,"Providers, circuits, circuit types, terminations"
+core,Core system & background job internals,"Background jobs, data sources, object changes (changelog)"
+dcim,Physical infrastructure (Data Center Infrastructure Management),"Sites, racks, devices, device types, interfaces, cables, power"
+extras,"Customization, automation hooks, and metadata","Tags, custom fields, webhooks, event rules, scripts, config templates"
+ipam,IP Address Management,"VRFs, prefixes, IP addresses, VLANs, aggregates, ASNs, RIRs"
+plugins,Installed third-party or custom NetBox plugins,Plugin-specific endpoints (if any plugins are installed)
+status,Health and version status of NetBox,"NetBox version, Python/Django info, Redis/database status"
+tenancy,"Customers, tenants, and ownership grouping","Tenants, tenant groups, contacts"
+users,"Accounts, permissions, and tokens","Users, groups, roles, API tokens"
+virtualization,Virtualized compute and clusters,"Cluster types, clusters, virtual machines, VM interfaces"
+vpn,Overlay and tunneling constructs,"Tunnels, tunnel groups, L2VPNs"
+wireless,Wireless networking objects,"Wireless LANs, wireless LAN groups, wireless links"
+

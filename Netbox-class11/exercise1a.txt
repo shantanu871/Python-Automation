@@ -1,0 +1,39 @@
+1a. Use curl with the "--insecure" option to view the NetBox top-level /api endpoint. An example of this would be:
+curl -L -s https://netbox.lasthop.io/api/ --insecure
+You can also pipe this into the "jq" utility for prettier output:
+
+curl -L -s https://netbox.lasthop.io/api/ --insecure | jq
+Note, you will possibly need to add the "-L" argument to all of the "curl" requests (this instructs "curl" to follow any redirects).
+
+=======================================
+
+root@ubuntu:~# curl -L -s http://127.0.0.1:8000/api/ --insecure | jq
+{
+  "detail": "Authentication credentials were not provided."
+}
+root@ubuntu:~# ^C
+root@ubuntu:~# .....
+
+=============================================
+
+iece-by-Piece Breakdown
+curl — A command-line tool for transferring data over HTTP/HTTPS (making REST API calls from your terminal).
+
+-L — Follow redirects. If the server responds with an HTTP 301/302 redirect (for example, adding a trailing slash or redirecting HTTP to HTTPS), curl automatically follows it to the final destination.
+
+-s — Silent mode. Hides the progress meter and status messages so curl outputs only the response body (essential when piping to jq).
+
+URL (/api/) — NetBox's top-level REST API root. Instead of querying a single object like devices or IPs, hitting /api/ returns an index/map of available API sections/endpoints. In your local lab, you'll point this at [http://127.0.0.1:8000/api/](http://127.0.0.1:8000/api/) (or http://<your-ubuntu-ip>:8000/api/).
+
+--insecure (or -k) — Skip TLS certificate verification. Useful against HTTPS endpoints using self-signed or lab certificates so curl doesn't abort due to certificate trust errors. (On plain [http://127.0.0.1:8000/api/](http://127.0.0.1:8000/api/), there's no TLS layer to verify, though curl still accepts the flag.)
+
+| jq — Pipe JSON into jq. Takes the raw single-line JSON output from curl and passes it to jq, which pretty-prints (indents and colorizes) it—and lets you filter/extract fields later.
+
+=======================================
+
+That "Authentication credentials were not provided." message is actually a great sign: your local NetBox API is up, reachable on port 8000, and returning valid JSON.
+
+The reason you got that instead of the endpoint map is that your NetBox instance requires authentication to view /api/ (unlike the public netbox.lasthop.io demo endpoint in the example, which allows anonymous read access).
+
+
+============================================
