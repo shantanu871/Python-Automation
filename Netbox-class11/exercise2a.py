@@ -38,11 +38,10 @@ Print the HTTP status code, the response text, the JSON response, and the
 HTTP response headers.
 """
 
-import os
-from pprint import pprint
-import requests
-from urllib3.exceptions import InsecureRequestWarning
-
+import os #Standard library module for interacting with the operating system. In your script, you use os.environ["NB_TOKEN"] to read your NetBox v2 API token from the shell environment inst#ead of hardcoding secrets in the code.
+from pprint import pprint 
+import requests #Imports the third-party HTTP client library (requests.get(), requests.post(), etc.) and returns a Response object (status_code, text, json(), headers).
+from urllib3.exceptions import InsecureRequestWarning #Imports the specific warning class that urllib3 (which requests uses under the hood) raises when verify=False skips TLS certificate va
 # Suppress SSL certificate warnings when verify=False is used on HTTPS endpoints
 requests.packages.urllib3.disable_warnings(category=InsecureRequestWarning)
 
