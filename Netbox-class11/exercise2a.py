@@ -58,7 +58,38 @@ def main():
         "Authorization": f"Bearer {token}",
         "Accept": "application/json",
     }
+"""
+both Authorization and Accept are standard, well-known HTTP header names defined in HTTP RFC specifications, not custom keys invented by NetBox.
 
+How NetBox & HTTP Use Them
+Authorization (handled by NetBox / Django REST Framework)
+
+What it is: A standard HTTP header for sending credentials to the server.
+
+How NetBox reads it: NetBox's API authentication layer checks Authorization for schemes like Bearer <token> (v2 API tokens) or Token <token> (legacy v1 style) to decide who you are and whether you have permission (200 vs. 401/403).
+
+Why KB didn't need it on netbox.lasthop.io: That lab endpoint permitted unauthenticated GET access to /api/, whereas your local NetBox v4 instance requires a valid token.
+
+Accept (handled by the web/API framework, like Django REST Framework)
+
+What it is: A standard HTTP header where the client states which response media types it prefers (for example, application/json).
+
+How NetBox uses it: Content negotiation inspects Accept to pick the response format (application/json by default on /api/). Even if you omit Accept, requests sends a default Accept header and NetBox still returns JSON on API endpoints unless you explicitly ask for another supported format.
+
+Key Takeaway
+Authorization and Accept are universal HTTP headers across REST APIs, web servers, and curl/requests.
+
+NetBox doesn't require you to invent custom header names just to do a basic GET—it reads standard HTTP headers and ignores extra ones it doesn't care about.
+
+hat dictionary creates a Python dict of HTTP request headers that requests.get(..., headers=headers) sends along with your GET request to NetBox:
+
+Authorization": f"Bearer {token}" — Uses an f-string to insert your token value (nbt_... from NB_TOKEN) into a Bearer token header so NetBox authenticates your request instead of rejecting it with 403.
+
+Accept: "application/json" — Tells NetBox that your client wants the response body formatted as JSON.
+
+When you run requests.get(BASE_URL, headers=headers, verify=False), requests includes both of those lines in the outgoing HTTP request headers before NetBox sends back the response.
+
+"""
     resp = requests.get(BASE_URL, headers=headers, verify=False)
 
     print()
