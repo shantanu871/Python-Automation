@@ -1,0 +1,3 @@
+2b. Run Black against this "fixme_black.py" file. Now run pycodestyle against this file. Note, Black should have automatically fixed all of the pycodestyle issues. Pylint is a bit more pedantic so Pylint would still flag some issues on this file.
+
+

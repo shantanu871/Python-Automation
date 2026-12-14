@@ -1,0 +1,64 @@
+
+
+2. Black
+
+2a. Copy the original "fixme_orig.py" file to a new file named "fixme_black.py". Run Black against this file in "diff" mode i.e. with the "--diff" flag to show the changes that Black *would* make to this file.
+
+-------------------------------------------------------------------------------------------
+
+(.venv) root@ubuntu:~/Python-Automation/CICD# black fixme_black.py 
+reformatted fixme_black.py
+
+All done! ✨ 🍰 ✨
+1 file reformatted.
+(.venv) root@ubuntu:~/Python-Automation/CICD# 
+
+-------------------------------------------------------------------------------------------
+
+
+
+(.venv) root@ubuntu:~/Python-Automation/CICD# black --diff fixme_black.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+(.venv) root@ubuntu:~/Python-Automation/CICD# ls
+exercise  exercise1a.py  exercise1b.txt  exercise1c.txt  exercise1d.txt  fixme_black.py  fixme_orig_kb.py  fixme_pep8.py  fixme_pylint.py  my_devices.py  __pycache__
+(.venv) root@ubuntu:~/Python-Automation/CICD# cp fixme_orig_kb.py fixme_black.py 
+(.venv) root@ubuntu:~/Python-Automation/CICD# black --diff fixme_black.py 
+--- fixme_black.py      2026-12-14 20:13:40.404900+00:00
++++ fixme_black.py      2026-12-14 20:13:52.126967+00:00
+@@ -4,26 +4,26 @@
+ 
+ 
+ def open_napalm_connection(device):
+     """Funtion to open napalm connection and return connection object"""
+     # Copy dictionary to ensure original object is not modified
+-    device=device.copy()
++    device = device.copy()
+     # Pop "platform" as this is an invalid kwarg to napalm
+-    platform = device.pop('platform')
++    platform = device.pop("platform")
+     driver = get_network_driver(platform)
+     conn = driver(**device)
+     conn.open()
+-    return(conn)
++    return conn
+ 
+ 
+ def main():
+     connections = []
+     for device in network_devices:
+         conn = open_napalm_connection(device)
+         connections.append(conn)
+ 
+-    print ("\n\n")
++    print("\n\n")
+     print("Print facts for all devices in connections list")
+     print("-" * 20)
+     for conn in connections:
+         print()
+         print("-" * 6)
+would reformat fixme_black.py
+
+All done! ✨ 🍰 ✨
+1 file would be reformatted.
+(.venv) root@ubuntu:~/Python-Automation/CICD# 

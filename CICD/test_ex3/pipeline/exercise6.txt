@@ -1,0 +1,27 @@
+6. [Optional] Integrating GitHub Actions to a repository
+
+6a. In GitHub, create a new test repository. It can be a very minimal repository.
+
+6b. Clone this repository into the lab environment.
+
+6c. Create the .github and .github/workflows directory (in the base of the new repository).
+
+6d. Add a .github/workflows/commit.yaml file
+
+6e. Setup this commit.yaml to:
+      a. Checkout the repository
+      b. Setup Python
+      c. Install dependencies (install pytest, pylama, and black)
+
+6f. Create a simple Python script that passes both "pylama" and "black". Enable both pylama and black testing in your GitHub commit.yaml file.
+
+6g. Check all your files into Git and push the file up to GitHub. Make sure the GitHub Actions CI-CD process passes.
+
+6h. Expand on your simple Python script and create a stand-alone function that sums two numbers. Create a pytest test that tests this function.
+
+6i. Add the pytest test of your new function into your commit.yaml file and push these changes to GitHub.
+
+6j. Make sure your entire GitHub Actions workflow passes properly.
+
+
+

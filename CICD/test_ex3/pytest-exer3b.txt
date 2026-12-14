@@ -1,0 +1,34 @@
+(.venv) root@ubuntu:~/Python-Automation/CICD/test_ex3# py.test -s -v test_simple.py
+==================================================================================== test session starts ====================================================================================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /root/Python-Automation/CICD/test_ex3
+collected 2 items                                                                                                                                                                           
+
+test_simple.py::test_my_add PASSED
+test_simple.py::test_my_mul PASSED
+
+===================================================================================== 2 passed in 0.01s =====================================================================================
+(.venv) root@ubuntu:~/Python-Automation/CICD/test_ex3# 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------
+How assert Works in pytest
+Passing check: If the expression after assert evaluates to True, pytest moves on quietly and marks the test as passed.
+
+Failing check: If the expression evaluates to False, Python raises an AssertionError, and pytest catches it to report a test failure—including the exact values on both sides of the comparison so you can see why it failed.
+
+Optional failure message: You can add a custom message after a comma (assert x == y, "mismatch"), which pytest prints alongside its own failure details.-

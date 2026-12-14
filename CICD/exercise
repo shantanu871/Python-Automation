@@ -1,0 +1,16 @@
+"""
+1b. Run pylint against this "fixme_orig.py" file. Create a copy of fixme_orig.py; name the new file fixme_pylint.py. Fix all of the Pylint errors that are in this fixme_pylint.py file.
+
+/Python-Automation/CICD# pylint fixme_black.py 
+************* Module fixme_black
+fixme_black.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+fixme_black.py:2:0: E0401: Unable to import 'napalm' (import-error)
+fixme_black.py:18:0: C0116: Missing function or method docstring (missing-function-docstring)
+fixme_black.py:31:15: C0209: Formatting a regular string which could be an f-string (consider-using-f-string)
+fixme_black.py:2:0: C0411: third party import "from napalm import get_network_driver" should be placed before "from my_devices import network_devices" (wrong-import-order)
+fixme_black.py:3:0: C0411: standard import "from pprint import pprint" should be placed before "from napalm import get_network_driver" (wrong-import-order)
+
+-----------------------------------
+Your code has been rated at 6.55/10
+
+"""

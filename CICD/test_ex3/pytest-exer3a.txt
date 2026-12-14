@@ -1,0 +1,2 @@
+3a. Create a new directory named "test_ex3". In this directory, create a file named "test_simple.py". In this file, write two simple functions "my_add" and "my_mul" which add two values together and
+ multiply two values together respectively (and then return these values).

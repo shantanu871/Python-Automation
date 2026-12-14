@@ -1,0 +1,11 @@
+
+
+1c. Run pycodestyle against "fixme_orig.py". Create a copy of fixme_orig.py; name the new file fixme_pep8.py. Fix all of the pycodestyle errors that are in this fixme_pep8.py file.
+
+pycodestyle fixme_pep8.py 
+fixme_pep8.py:9:11: E225 missing whitespace around operator
+fixme_pep8.py:15:11: E275 missing whitespace after keyword
+fixme_pep8.py:24:10: E211 whitespace before '('
+(.venv) root@ubuntu:~/Python-Automation/CICD# vim fixme_pep8.py
+(.venv) root@ubuntu:~/Python-Automation/CICD# pycodestyle fixme_pep8.py 
+(.venv) root@ubuntu:~/Python-Automation/CICD# 

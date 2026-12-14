@@ -1,0 +1,8 @@
+
+1d. Run pylama against the "fixme_pep8.py" file. At this point, Pylama should report no errors. Note that by default, Pylama will run pycodestyle against your code. Consequently, you should see similar warnings and errors as you did when executing pycodestyle. Pylama, however, also supports additional linters which can potentially identify other issues.
+
+
+(.venv) root@ubuntu:~/Python-Automation/CICD# pylama fixme_p
+fixme_pep8.py    fixme_pylint.py  
+(.venv) root@ubuntu:~/Python-Automation/CICD# pylama fixme_pep8.py 
+(.venv) root@ubuntu:~/Python-Automation/CICD# 
